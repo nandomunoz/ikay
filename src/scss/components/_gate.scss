@@ -1,0 +1,23 @@
+.gate {
+  flex: 1 0 100%;
+  grid-column: 1 / -1;
+  margin: 0 0 $space-m;
+  padding: $space-m;
+  border: 1px solid currentColor;
+  border-radius: $radius;
+
+  &__text {
+    margin: 0 0 $space-s;
+  }
+
+  &__button {
+    padding: $space-s $space-m;
+    border: 1px solid currentColor;
+    border-radius: $radius;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+  }
+}

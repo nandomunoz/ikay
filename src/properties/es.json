@@ -29,10 +29,14 @@
   },
   "footer": {
     "title": "Estado de tus datos",
-    "content1": "<p>Todos los datos que aparecen en esta web permanecen almacenados solamente en tu dispositivo, en ningún momento son enviados a ningún servidor externo, ¿por qué? porque no me interesan tus datos, me interesa tu concienciación.</p>",
+    "content1": "<p>Los datos que aparecen en esta web se calculan y se quedan en tu dispositivo, ¿por qué? porque no me interesan tus datos, me interesa tu concienciación. Hay dos excepciones: la ubicación y la velocidad, que se piden a otros servicios solo si lo aceptas, y las visitas, que se cuentan con Cloudflare Web Analytics, sin cookies.</p>",
     "content2": "<p>No obstante, desconozco si GitHub (el servidor donde se aloja esta web) o ipapi.co (API externa que utilizo para determinar tu ciudad, país y compañía de telefonía a partir de tu IP) generan algún tipo de almacenamiento de datos similar o ajeno al mostrado en esta web. Pero bueno, si no te preocupa compartir en facebook cada cena, momento, recuerdo o sentimiento, tampoco te preocupará la información (similar a esta) que almacenará sobre ti esa web maravillosa donde te han dicho que ves películas online de pago, pero gratis:D Permíteme un poco de ironía :)</p>",
     "thanks": "<p>Quiero dar las gracias a <a href='https://github.com/RobinLinus'>Robin Linus</a> por su inspiración y a <a href='https://www.flaticon.com'>Flaticon</a> por aportar sus iconos</p>",
-    "license": "<p><a href='https://opensource.org/licenses/MIT'>LICENCIA MIT - https://opensource.org/licenses/MIT</a>.</p>"
+    "license": "<p><a href='https://opensource.org/licenses/MIT'>LICENCIA MIT - https://opensource.org/licenses/MIT</a>.</p><p><a href='https://nandomunoz.com/privacidad/'>Privacidad</a></p>"
+  },
+  "gate": {
+    "text": "La ubicación, la IP, la compañía y la velocidad se piden fuera. Si aceptas, tu navegador se conectará con ipapi.co, Google Maps y Wikimedia, que verán tu dirección IP y pueden guardar cookies. Solo vale para esta visita.",
+    "accept": "Aceptar y cargar estos datos"
   },
   "global": {
     "spanish": "español",

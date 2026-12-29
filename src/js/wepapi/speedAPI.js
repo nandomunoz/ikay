@@ -1,17 +1,13 @@
 // INSPIRATION IN THE WORK OF https://webkay.robinlinus.com/
 import properties from "../../properties/properties";
 var speedAPI = {
-  get: function (callbackSpeed, callbackType) {
+  get: function (callbackSpeed) {
     // VARIABLES
     const imageTarget =
       "https://upload.wikimedia.org/wikipedia/commons/2/2d/Snake_River_%285mb%29.jpg";
     const imageTargetSize = 5245329; //bytes
 
     // FUNCTIONS
-    const initiateSpeedDetection = function () {
-      window.setTimeout(measureConnectionSpeed, 1);
-    };
-
     const showSpeedResults = function (endTime, startTime) {
       var duration = (endTime - startTime) / 1000;
       var bitsLoaded = imageTargetSize * 8;
@@ -38,6 +34,14 @@ var speedAPI = {
       download.src = imageTarget + cacheBuster;
     };
 
+    // INIT
+    const init = function () {
+      measureConnectionSpeed();
+    };
+    init();
+  },
+  // What the browser says on its own: no request
+  getType: function (callbackType) {
     const connectionType = function () {
       if (navigator.connection && navigator.connection.effectiveType) {
         var connectionSpeed;
@@ -64,17 +68,7 @@ var speedAPI = {
       }
     };
 
-    // INIT
-    const init = function () {
-      if (window.addEventListener) {
-        window.addEventListener("load", initiateSpeedDetection, false);
-      } else if (window.attachEvent) {
-        window.attachEvent("onload", initiateSpeedDetection);
-      }
-      measureConnectionSpeed();
-      connectionType();
-    };
-    init();
+    connectionType();
   },
   showSpeed: (speedMbps, speedKbps) => {
     const element = document.querySelectorAll(".js-apiValue-connection-mbps");

@@ -3,15 +3,20 @@ import locationAPI from "./locationAPI";
 import nativeObj from "./nativeObj";
 import batteryAPI from "./batteryAPI";
 import speedAPI from "./speedAPI";
+import gate from "../modules/gate";
 
 var webapi = {
   init: function () {
-    locationAPI.init();
     webapi.setNativeObj(nativeObj);
     batteryAPI.get((battery) => {
       batteryAPI.set(battery);
     });
-    speedAPI.get(speedAPI.showSpeed, speedAPI.showType);
+    speedAPI.getType(speedAPI.showType);
+    // Outside services: only after the visitor accepts
+    gate.wait(() => {
+      locationAPI.init();
+      speedAPI.get(speedAPI.showSpeed);
+    });
   },
   setApiValues: function (selectorList, config) {
     Object.keys(selectorList).forEach((key) => {
