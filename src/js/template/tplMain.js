@@ -1,3 +1,5 @@
+import gate from "../modules/gate";
+
 var tplMain = function (properties) {
   const txt = properties;
 
@@ -315,6 +317,7 @@ var tplMain = function (properties) {
 
       <section class="area area--location">
         <h3 id="areaLocation" class="area__title">${txt.location.title}</h3>
+        ${gate.template(txt)}
         ${cardLocation}
       </section>
 
@@ -336,6 +339,7 @@ var tplMain = function (properties) {
 
       <section class="area area--connection">
         <h3 id="areaConnection" class="area__title">${txt.connection.title}</h3>
+        ${gate.template(txt)}
         ${cardConnection}
         ${cardTelco}
         ${cardIp}
